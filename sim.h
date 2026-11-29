@@ -1,7 +1,8 @@
 #ifndef SIM_H
 #define SIM_H
 
-#include <stdbool.h>
+#define true 1
+#define false 0
 
 // remember to change the variable name to lowercase
 typedef struct {
@@ -12,21 +13,21 @@ typedef struct {
     int TEMPERATURE;
     int HULL;
     int ROBOT;
-    bool ACTIVE_ROBOT;
+    int ACTIVE_ROBOT;
     int REPAIRED;
     int FAILED_ACTION;
 
-    bool RESULT;
+    int RESULT;
     int SCORE;
     // the above have to appear in the output
 } BaseState;
 
 typedef struct {
     // other env status
-    bool commu_lose;
-    bool oxy_leak;
-    bool sol_fault;
-    bool lab_close;
+    int commu_lose;
+    int oxy_leak;
+    int sol_fault;
+    int lab_close;
 } env;
 
 

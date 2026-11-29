@@ -5,7 +5,8 @@
 
 int input(char *argv[], int index[])
 {
-    const char *identifier[4] = 
+    // options laid out, check-boxes for check(each once)
+    const char *options[4] = 
     {
     "--base",
     "--events",
@@ -14,11 +15,13 @@ int input(char *argv[], int index[])
     };
     int checked[4] = {0};
     
+    
+    // verify inputs one by one
     for (int i = 1; i < 9; i += 2)
     {
         for (int j = 0; j < 4; j++)
         {
-            if (strcmp(argv[i], identifier[j]) == 0)
+            if (strcmp(argv[i], options[j]) == 0)
             {
                 index[j] = i;
                 checked[j]++;
@@ -27,6 +30,8 @@ int input(char *argv[], int index[])
         }
     }
 
+
+    // individuality
     for (int i = 0; i < 4; i++)
     {
         if (checked[i] != 1)

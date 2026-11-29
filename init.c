@@ -76,8 +76,8 @@ int init(BaseState *base, char *base_path)
 
 
 
-        /* a few further edging measures
-        1 the dir:entering unwanted items or:typos
+        /* a few further measures to prevent edge conditions
+        1 the dir:entering unwanted items or typos
         2 missed or too much numbers
         3 numbers out of range
         4 repetitive items
