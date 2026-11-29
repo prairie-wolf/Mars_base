@@ -49,6 +49,6 @@ int actions(BaseState *base, char *actions_path, env environment);
 void update_state(BaseState *base, env environment);
 void game_judge(BaseState *base);
 int cal_score(BaseState *base);
-int output(BaseState *base);
+int output(BaseState *base, char *output_path);
 
 #endif

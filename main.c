@@ -42,5 +42,5 @@ int main(int argc, char *argv[])
 // module: calculate the score
     cal_score(&base);
 // module: print the result
-    if (output(&base) != PASSED) {return EXCEPTION;}
+    if (output(&base, argv[argv_index[3]]) != PASSED) {return EXCEPTION;}
 }
