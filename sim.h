@@ -5,19 +5,19 @@
 
 // remember to change the variable name to lowercase
 typedef struct {
-    int TIME;    // 1 to 72
-    int POWER;   // reset if under 0
-    int OXYGEN;  // reset if under 0
-    int WATER;   // reset if under 0
-    int TEMPERATURE;   // can be under 0 but deadly
-    int HULL;          // 0 to 100
-    int ROBOT;         // not negative
-    bool ACTIVE_ROBOT; // bool
-    int REPAIRED;      // record effective repairs
-    int FAILED_ACTION; // record failed actions
-    
-    bool RESULT;       // ? success : failure
-    int SCORE;         // integer
+    int TIME;
+    int POWER;
+    int OXYGEN;
+    int WATER;
+    int TEMPERATURE;
+    int HULL;
+    int ROBOT;
+    bool ACTIVE_ROBOT;
+    int REPAIRED;
+    int FAILED_ACTION;
+
+    bool RESULT;
+    int SCORE;
     // the above have to appear in the output
 } BaseState;
 
