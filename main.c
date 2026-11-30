@@ -4,6 +4,17 @@
 
 #define num_of_arg 9
 
+static int input_error(char *output_path, const char *reason, int status)
+{
+    FILE *file = fopen(output_path, "w");
+    if (file != NULL)
+    {
+        fprintf(file, "RESULT ERROR\nREASON %s\n", reason);
+        fclose(file);
+    }
+    return status;
+}
+
 int main(int argc, char *argv[])
 {
 // module: legal input
@@ -26,17 +37,20 @@ int main(int argc, char *argv[])
 // module: initialization
     BaseState base = {0};
     env environment = {false};
-    if (init(&base, argv[argv_index[0]]) != PASSED) {return INIT_WRONG;}
+    char *output_path = argv[argv_index[3] + 1];
+    if (init(&base, argv[argv_index[0] + 1]) != PASSED) {return input_error(output_path, "Invalid base file", INIT_WRONG);}
 
     //by now, the program should have a valid inital base state
     
 
 // module: apply the event
-    if (events(&base, argv[argv_index[0]], environment) != PASSED) {return EVENTS_WRONG;}
+    int status = events(&base, argv[argv_index[1] + 1], &environment);
+    if (status != PASSED) {return input_error(output_path, "Expected one valid event", status);}
 
 
 // module: read actions
-    if (actions(&base, argv[argv_index[1]], environment) != PASSED) {return ACTIONS_WRONG;}
+    status = actions(&base, argv[argv_index[2] + 1], &environment);
+    if (status != PASSED) {return input_error(output_path, "Expected one valid action", status);}
 
     // interactive stage end, update the status
 
@@ -50,9 +64,10 @@ int main(int argc, char *argv[])
 
 
 // module: calculate the score
-    cal_score(&base);
+    base.SCORE = cal_score(&base);
 
 
 // module: print the result
-    if (output(&base, argv[argv_index[3]]) != PASSED) {return EXCEPTION;}
+    if (output(&base, output_path) != PASSED) {return 1;}
+    return 0;
 }

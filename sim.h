@@ -1,6 +1,8 @@
 #ifndef SIM_H
 #define SIM_H
 
+#include <stdio.h>
+
 #define true 1
 #define false 0
 
@@ -44,9 +46,10 @@ typedef enum {
 } RaiseError;
 
 int input(char *argv[], int index[]);
+int read_record(FILE *file, char buffer[], size_t size);
 int init(BaseState *base, char *base_path);
-int events(BaseState *base, char *events_path, env environment);
-int actions(BaseState *base, char *actions_path, env environment);
+int events(BaseState *base, char *events_path, env *environment);
+int actions(BaseState *base, char *actions_path, env *environment);
 void update_state(BaseState *base, env environment);
 void game_judge(BaseState *base);
 int cal_score(BaseState *base);

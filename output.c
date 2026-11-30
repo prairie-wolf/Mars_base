@@ -5,10 +5,7 @@
 int output(BaseState *base, char *output_path)
 {
     // open the file
-    char full_path[20];
-    snprintf(full_path, sizeof *full_path, "tests/%s", output_path);
-    
-    FILE *output = fopen(full_path, "w");
+    FILE *output = fopen(output_path, "w");
     if (output == NULL)
         return EXCEPTION;
 
@@ -30,7 +27,7 @@ int output(BaseState *base, char *output_path)
     {"ROBOT", base->ROBOT},
     {"ACTIVE_ROBOT", base->ACTIVE_ROBOT},
     {"REPAIRED", base->REPAIRED},
-    {"FAILDED_ACTION", base->FAILED_ACTION},
+    {"FAILED_ACTION", base->FAILED_ACTION},
     {"SCORE", base->SCORE}
     };
 
@@ -43,11 +40,13 @@ int output(BaseState *base, char *output_path)
 
     for (int i = 1; i < 12; i++)
     {
-        fprintf(output, "%s %d\n", items[0].name, items[0].value);
+        fprintf(output, "%s %d\n", items[i].name, items[i].value);
     }
 
     
     // and close the file
-    fclose(output);
+    int write_failed = ferror(output);
+    if (fclose(output) != 0 || write_failed)
+        return EXCEPTION;
     return PASSED;
 }
