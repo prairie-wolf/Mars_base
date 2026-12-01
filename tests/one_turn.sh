@@ -48,5 +48,5 @@ printf '2\nWAIT\nWAIT\n' > actions
 status=0
 "$program" --base base --events events --actions actions --output result || status=$?
 test "$status" -eq 2
-printf 'RESULT ERROR\nREASON Expected one valid action\n' > expected
+printf 'RESULT ERROR\nREASON Action count 2 does not match event count 1\n' > expected
 diff -u expected result
